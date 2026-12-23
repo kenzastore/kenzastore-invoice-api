@@ -14,17 +14,17 @@
 - [x] Task: Conductor - User Manual Verification 'Phase 1: Test Suite & Print Helper Foundation (TDD)' (Protocol in workflow.md)
 
 ## Phase 2: Integration into `generate_invoice.php`
-- [~] Task: Integrate PAID/UNPAID print layout into `generate_invoice.php`
-    - [ ] Require `includes/invoice_print_helper.php` in `generate_invoice.php`
-    - [ ] Extract `is_paid` state consistently for both `GET` (existing invoice from DB) and `POST` (newly created invoice, default `0`) flows
-    - [ ] Replace static `<h1 class="invoice-title">Bukti Pembelian</h1>` with dynamic title (`Bukti Pembelian` vs `Bukti Pembayaran`)
-    - [ ] Include helper CSS styles and conditionally render the diagonal `LUNAS` watermark and header `LUNAS` badge/stamp when `PAID`
-    - [ ] Ensure `UNPAID` output remains clean without any badge or watermark
-- [ ] Task: Verify Dompdf rendering and run full automated test suite
-    - [ ] Add Dompdf render tests in `tests/test_paid_invoice_print.php` verifying valid PDF output (starts with `%PDF-`) for both `UNPAID` and `PAID` states without PHP warnings
-    - [ ] Run `php tests/test_paid_invoice_print.php` and `php tests/test_default_logo.php` to confirm all automated tests pass
-    - [ ] Run `php -l` syntax checks on `includes/invoice_print_helper.php`, `generate_invoice.php`, and `tests/test_paid_invoice_print.php`
-- [ ] Task: Conductor - User Manual Verification 'Phase 2: Integration into generate_invoice.php' (Protocol in workflow.md)
+- [x] Task: Integrate PAID/UNPAID print layout into `generate_invoice.php` 100e163
+    - [x] Require `includes/invoice_print_helper.php` in `generate_invoice.php`
+    - [x] Extract `is_paid` state consistently for both `GET` (existing invoice from DB) and `POST` (newly created invoice, default `0`) flows
+    - [x] Replace static `<h1 class="invoice-title">Bukti Pembelian</h1>` with dynamic title (`Bukti Pembelian` vs `Bukti Pembayaran`)
+    - [x] Include helper CSS styles and conditionally render the diagonal `LUNAS` watermark and header `LUNAS` badge/stamp when `PAID`
+    - [x] Ensure `UNPAID` output remains clean without any badge or watermark
+- [x] Task: Verify Dompdf rendering and run full automated test suite 852dbd0
+    - [x] Add Dompdf render tests in `tests/test_paid_invoice_print.php` verifying valid PDF output (starts with `%PDF-`) for both `UNPAID` and `PAID` states without PHP warnings
+    - [x] Run `php tests/test_paid_invoice_print.php` and `php tests/test_default_logo.php` to confirm all automated tests pass
+    - [x] Run `php -l` syntax checks on `includes/invoice_print_helper.php`, `generate_invoice.php`, and `tests/test_paid_invoice_print.php`
+- [~] Task: Conductor - User Manual Verification 'Phase 2: Integration into generate_invoice.php' (Protocol in workflow.md)
 
 ## Phase 3: End-to-End Verification & Visual QA
 - [ ] Task: Perform visual and end-to-end verification of `UNPAID` vs `PAID` PDF outputs
