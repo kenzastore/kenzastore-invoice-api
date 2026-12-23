@@ -31,10 +31,11 @@ fi
 # 4. Atur permissions direktori dan file
 echo "🔒 Configuring file and directory permissions..."
 mkdir -p invoices/logos
-find . -type d -exec chmod 755 {} \;
-find . -type f -exec chmod 644 {} \;
-chmod -R 775 invoices
-chmod +x deploy.sh
+find . -not -path './.git*' -not -path './vendor*' -not -path './invoices*' -type d -exec chmod 755 {} + 2>/dev/null || true
+find . -not -path './.git*' -not -path './vendor*' -not -path './invoices*' -type f -exec chmod 644 {} + 2>/dev/null || true
+chmod 775 invoices invoices/logos 2>/dev/null || true
+chmod -R u+rwX,g+rwX invoices 2>/dev/null || true
+chmod +x deploy.sh 2>/dev/null || true
 
 # 5. Verifikasi dasar
 echo "🔍 Verifying environment..."
