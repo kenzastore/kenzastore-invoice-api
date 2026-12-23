@@ -9,5 +9,5 @@ This file tracks all major tracks for the project. Each track has its own detail
 
 ---
 
-- [~] **Track: generate tampilan yang berbeda pada output cetak ketika status nya berubah dari UNPAID menjadi PAID dengan tambahan keterangan LUNAS atau background watermark dengan kata lunas dan rubah kata kata Bukti Pembelian jadi Bukti Pembayaran**
+- [x] **Track: generate tampilan yang berbeda pada output cetak ketika status nya berubah dari UNPAID menjadi PAID dengan tambahan keterangan LUNAS atau background watermark dengan kata lunas dan rubah kata kata Bukti Pembelian jadi Bukti Pembayaran**
 *Link: [./tracks/paid_invoice_print_20261223/](./tracks/paid_invoice_print_20261223/)*
