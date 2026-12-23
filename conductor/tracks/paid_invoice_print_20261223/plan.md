@@ -13,7 +13,7 @@
     - [x] Run `php tests/test_paid_invoice_print.php` to verify helper unit tests pass (Green Phase)
 - [x] Task: Conductor - User Manual Verification 'Phase 1: Test Suite & Print Helper Foundation (TDD)' (Protocol in workflow.md)
 
-## Phase 2: Integration into `generate_invoice.php`
+## Phase 2: Integration into `generate_invoice.php` [checkpoint: e5c6a35]
 - [x] Task: Integrate PAID/UNPAID print layout into `generate_invoice.php` 100e163
     - [x] Require `includes/invoice_print_helper.php` in `generate_invoice.php`
     - [x] Extract `is_paid` state consistently for both `GET` (existing invoice from DB) and `POST` (newly created invoice, default `0`) flows
@@ -24,11 +24,11 @@
     - [x] Add Dompdf render tests in `tests/test_paid_invoice_print.php` verifying valid PDF output (starts with `%PDF-`) for both `UNPAID` and `PAID` states without PHP warnings
     - [x] Run `php tests/test_paid_invoice_print.php` and `php tests/test_default_logo.php` to confirm all automated tests pass
     - [x] Run `php -l` syntax checks on `includes/invoice_print_helper.php`, `generate_invoice.php`, and `tests/test_paid_invoice_print.php`
-- [~] Task: Conductor - User Manual Verification 'Phase 2: Integration into generate_invoice.php' (Protocol in workflow.md)
+- [x] Task: Conductor - User Manual Verification 'Phase 2: Integration into generate_invoice.php' (Protocol in workflow.md)
 
 ## Phase 3: End-to-End Verification & Visual QA
-- [ ] Task: Perform visual and end-to-end verification of `UNPAID` vs `PAID` PDF outputs
-    - [ ] Verify PDF generation for an `UNPAID` invoice via `generate_invoice.php?id=<id>` shows `Bukti Pembelian` with clean background
-    - [ ] Toggle status to `PAID` on `view_invoice.php` and verify `generate_invoice.php?id=<id>` renders `Bukti Pembayaran`, green `LUNAS` badge, and diagonal `LUNAS` watermark with readable text
-    - [ ] Toggle status back to `UNPAID` and verify PDF reverts cleanly to `Bukti Pembelian` without badge or watermark
-- [ ] Task: Conductor - User Manual Verification 'Phase 3: End-to-End Verification & Visual QA' (Protocol in workflow.md)
+- [x] Task: Perform visual and end-to-end verification of `UNPAID` vs `PAID` PDF outputs
+    - [x] Verify PDF generation for an `UNPAID` invoice via `generate_invoice.php?id=<id>` shows `Bukti Pembelian` with clean background
+    - [x] Toggle status to `PAID` on `view_invoice.php` and verify `generate_invoice.php?id=<id>` renders `Bukti Pembayaran`, green `LUNAS` badge, and diagonal `LUNAS` watermark with readable text
+    - [x] Toggle status back to `UNPAID` and verify PDF reverts cleanly to `Bukti Pembelian` without badge or watermark
+- [~] Task: Conductor - User Manual Verification 'Phase 3: End-to-End Verification & Visual QA' (Protocol in workflow.md)
