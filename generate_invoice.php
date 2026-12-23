@@ -8,6 +8,7 @@ if (!isset($_SESSION['user_id'])) {
 
 require 'db_connect.php';
 require 'vendor/autoload.php';
+require_once __DIR__ . '/includes/invoice_print_helper.php';
 
 use Dompdf\Dompdf;
 use Dompdf\Options;
@@ -187,6 +188,7 @@ try {
             'tax' => cleanNumber($_POST['tax'] ?? 0),
             'shipping' => cleanNumber($_POST['shipping'] ?? 0),
             'total' => cleanNumber($_POST['total'] ?? 0),
+            'is_paid' => isset($_POST['is_paid']) ? (int) $_POST['is_paid'] : 0,
         ];
 
         $amountPaid = cleanNumber($_POST['amount_paid'] ?? 0);
@@ -458,6 +460,12 @@ if ($rawNotes === '') {
 $logoStateClass = $logoDataUri !== '' ? ' has-image' : '';
 $logoImageTag = $logoDataUri !== '' ? '<img src="' . $logoDataUri . '" alt="' . $brandDisplay . '" class="logo-img">' : '';
 
+$printMeta = getInvoicePrintMetadata($invoiceData);
+$invoiceTitleDisplay = htmlspecialchars($printMeta['title'], ENT_QUOTES, 'UTF-8');
+$paidWatermarkHtml = $printMeta['watermark_html'];
+$paidBadgeHtml = $printMeta['badge_html'];
+$paidPrintStyles = getPaidPrintStyles();
+
 $html = <<<HTML
 <!DOCTYPE html>
 <html lang="id">
@@ -526,10 +534,13 @@ body { margin:0; font-family:'Helvetica Neue', Arial, Helvetica, sans-serif; col
 .note-line:last-child { margin-bottom:0; }
 .currency { font-variant-numeric:tabular-nums; white-space:nowrap; }
 
+{$paidPrintStyles}
+
 @media print { body { -webkit-print-color-adjust:exact; print-color-adjust:exact; } }
 </style>
 </head>
 <body>
+{$paidWatermarkHtml}
 <div class="invoice-page">
 
   <table class="hdr-table">
@@ -542,8 +553,9 @@ body { margin:0; font-family:'Helvetica Neue', Arial, Helvetica, sans-serif; col
         <div class="seller-details">{$storeInfoHtml}</div>
       </td>
       <td class="hdr-right" style="width:40%;">
-        <h1 class="invoice-title">Bukti Pembelian</h1>
+        <h1 class="invoice-title">{$invoiceTitleDisplay}</h1>
         <p class="invoice-code"># {$invoiceNumberDisplay}</p>
+        {$paidBadgeHtml}
       </td>
     </tr>
   </table>
