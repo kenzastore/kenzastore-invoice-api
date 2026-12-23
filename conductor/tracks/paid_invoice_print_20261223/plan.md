@@ -26,9 +26,9 @@
     - [x] Run `php -l` syntax checks on `includes/invoice_print_helper.php`, `generate_invoice.php`, and `tests/test_paid_invoice_print.php`
 - [x] Task: Conductor - User Manual Verification 'Phase 2: Integration into generate_invoice.php' (Protocol in workflow.md)
 
-## Phase 3: End-to-End Verification & Visual QA
+## Phase 3: End-to-End Verification & Visual QA [checkpoint: 6acb0db]
 - [x] Task: Perform visual and end-to-end verification of `UNPAID` vs `PAID` PDF outputs
     - [x] Verify PDF generation for an `UNPAID` invoice via `generate_invoice.php?id=<id>` shows `Bukti Pembelian` with clean background
     - [x] Toggle status to `PAID` on `view_invoice.php` and verify `generate_invoice.php?id=<id>` renders `Bukti Pembayaran`, green `LUNAS` badge, and diagonal `LUNAS` watermark with readable text
     - [x] Toggle status back to `UNPAID` and verify PDF reverts cleanly to `Bukti Pembelian` without badge or watermark
-- [~] Task: Conductor - User Manual Verification 'Phase 3: End-to-End Verification & Visual QA' (Protocol in workflow.md)
+- [x] Task: Conductor - User Manual Verification 'Phase 3: End-to-End Verification & Visual QA' (Protocol in workflow.md)
