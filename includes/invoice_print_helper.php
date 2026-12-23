@@ -81,16 +81,16 @@ function getPaidPrintStyles(): string
 .invoice-page { position: relative; z-index: 1; }
 .paid-watermark {
     position: fixed;
-    top: 38%;
+    top: 48%;
     left: 0;
     width: 100%;
     text-align: center;
     transform: rotate(-35deg);
-    font-size: 96px;
+    font-size: 92px;
     font-weight: 700;
-    letter-spacing: 16px;
+    letter-spacing: 14px;
     text-transform: uppercase;
-    color: rgba(30, 142, 62, 0.10);
+    color: rgba(30, 142, 62, 0.12);
     z-index: -1000;
     pointer-events: none;
 }

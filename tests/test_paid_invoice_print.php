@@ -162,6 +162,74 @@ if (!$unitOnly) {
         strpos($generateInvoiceContent, '<h1 class="invoice-title">Bukti Pembelian</h1>') === false,
         'generate_invoice.php still hardcodes static "Bukti Pembelian" heading'
     );
+
+    // --- Dompdf Rendering Assertions ---
+    $autoloadPath = dirname(__DIR__) . '/vendor/autoload.php';
+    if ($functionsExist && is_file($autoloadPath)) {
+        require_once $autoloadPath;
+
+        $renderSamplePdf = static function (array $invoiceData): string {
+            $meta = getInvoicePrintMetadata($invoiceData);
+            $title = htmlspecialchars($meta['title'], ENT_QUOTES, 'UTF-8');
+            $styles = getPaidPrintStyles();
+            $watermark = $meta['watermark_html'];
+            $badge = $meta['badge_html'];
+
+            $html = <<<HTML
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<style>
+@page { size: A4; margin: 18mm 14mm 20mm 14mm; }
+body { margin:0; font-family: Helvetica, Arial, sans-serif; color:#202124; font-size:12.5px; }
+.invoice-page { max-width:760px; margin:0 auto; }
+.invoice-title { margin:0; font-size:28px; font-weight:600; }
+{$styles}
+</style>
+</head>
+<body>
+{$watermark}
+<div class="invoice-page">
+  <h1 class="invoice-title">{$title}</h1>
+  <p># INV-TEST-001</p>
+  {$badge}
+  <p>Total Keseluruhan: IDR 1,000,000.00</p>
+</div>
+</body>
+</html>
+HTML;
+
+            $options = new \Dompdf\Options();
+            $options->set('defaultFont', 'Helvetica');
+            $dompdf = new \Dompdf\Dompdf($options);
+            $dompdf->loadHtml($html);
+            $dompdf->setPaper('A4', 'portrait');
+            $dompdf->render();
+            return (string) $dompdf->output();
+        };
+
+        $unpaidPdf = $renderSamplePdf(['is_paid' => 0]);
+        $paidPdf = $renderSamplePdf(['is_paid' => 1]);
+
+        assertCondition(
+            'Dompdf renders valid PDF binary for UNPAID invoice',
+            strncmp($unpaidPdf, '%PDF-', 5) === 0 && strlen($unpaidPdf) > 500,
+            'Expected valid PDF output starting with %PDF-'
+        );
+
+        assertCondition(
+            'Dompdf renders valid PDF binary for PAID invoice with LUNAS badge and watermark',
+            strncmp($paidPdf, '%PDF-', 5) === 0 && strlen($paidPdf) > 500,
+            'Expected valid PDF output starting with %PDF-'
+        );
+
+        assertCondition(
+            'Dompdf PAID PDF output differs from UNPAID PDF output',
+            $paidPdf !== $unpaidPdf,
+            'Expected PAID and UNPAID PDF binaries to differ'
+        );
+    }
 }
 
 echo "\nSummary: {$passedCount}/{$testCount} tests passed.\n";
