@@ -1,6 +1,6 @@
 # Implementation Plan: Paid Invoice Print Layout & LUNAS Watermark
 
-## Phase 1: Test Suite & Print Helper Foundation (TDD)
+## Phase 1: Test Suite & Print Helper Foundation (TDD) [checkpoint: d42c3ae]
 - [x] Task: Write failing automated tests for PAID/UNPAID print formatting (`tests/test_paid_invoice_print.php`) ebb0259
     - [x] Create `tests/test_paid_invoice_print.php` following project CLI test conventions
     - [x] Add test cases for `UNPAID` (`is_paid = 0`, `null`, missing): title is `Bukti Pembelian`, badge HTML is empty, watermark HTML is empty
@@ -11,10 +11,10 @@
     - [x] Create `includes/invoice_print_helper.php` with documented, type-hinted functions: `isInvoicePaid()`, `getInvoicePrintMetadata()`, `renderPaidWatermarkHtml()`, `renderPaidBadgeHtml()`, and `getPaidPrintStyles()`
     - [x] Style `LUNAS` badge/stamp with green accent (`#1e8e3e` text/border, `#e6f4ea` background) and diagonal background watermark (`position: fixed`, `rotate(-35deg)`, `rgba(30, 142, 62, 0.10)`, behind content `z-index`)
     - [x] Run `php tests/test_paid_invoice_print.php` to verify helper unit tests pass (Green Phase)
-- [~] Task: Conductor - User Manual Verification 'Phase 1: Test Suite & Print Helper Foundation (TDD)' (Protocol in workflow.md)
+- [x] Task: Conductor - User Manual Verification 'Phase 1: Test Suite & Print Helper Foundation (TDD)' (Protocol in workflow.md)
 
 ## Phase 2: Integration into `generate_invoice.php`
-- [ ] Task: Integrate PAID/UNPAID print layout into `generate_invoice.php`
+- [~] Task: Integrate PAID/UNPAID print layout into `generate_invoice.php`
     - [ ] Require `includes/invoice_print_helper.php` in `generate_invoice.php`
     - [ ] Extract `is_paid` state consistently for both `GET` (existing invoice from DB) and `POST` (newly created invoice, default `0`) flows
     - [ ] Replace static `<h1 class="invoice-title">Bukti Pembelian</h1>` with dynamic title (`Bukti Pembelian` vs `Bukti Pembayaran`)
