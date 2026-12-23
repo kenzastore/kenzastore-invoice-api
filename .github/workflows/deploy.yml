@@ -1,0 +1,86 @@
+name: Deploy Production Application
+
+on:
+  push:
+    branches:
+      - main
+      - server/production-sync
+  workflow_dispatch:
+
+concurrency:
+  group: production-deployment
+  cancel-in-progress: false
+
+jobs:
+  test_and_lint:
+    name: Verify & Validate
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.1'
+          extensions: mbstring, pdo, pdo_mysql, gd, zip
+          tools: composer:v2
+
+      - name: Validate composer.json
+        run: composer validate --strict
+
+      - name: Install Dependencies
+        run: composer install --prefer-dist --no-progress --no-dev --optimize-autoloader
+
+      - name: PHP Syntax Check (Lint)
+        run: |
+          echo "Linting PHP files..."
+          find . -type f -name "*.php" -not -path "./vendor/*" -exec php -l {} +
+
+  deploy:
+    name: Deploy to Production Server
+    needs: test_and_lint
+    runs-on: ubuntu-latest
+    if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/server/production-sync'
+    steps:
+      - name: Deploy via SSH
+        uses: appleboy/ssh-action@v1.0.3
+        with:
+          host: ${{ secrets.PROD_SERVER_HOST }}
+          username: ${{ secrets.PROD_SERVER_USER }}
+          key: ${{ secrets.PROD_SSH_PRIVATE_KEY }}
+          port: ${{ secrets.PROD_SERVER_PORT || 22 }}
+          script_stop: true
+          script: |
+            set -e
+            echo "🚀 Starting Production Deployment..."
+
+            DEPLOY_PATH="${{ secrets.PROD_DEPLOY_PATH || '/var/www/html/inv.kenzastore.my.id' }}"
+            cd "$DEPLOY_PATH"
+
+            echo "📦 Fetching latest changes..."
+            git fetch origin
+            CURRENT_BRANCH=$(git rev-parse --abbrev-ref HEAD)
+            TARGET_BRANCH="${{ github.ref_name }}"
+
+            if [ "$CURRENT_BRANCH" != "$TARGET_BRANCH" ]; then
+              git checkout "$TARGET_BRANCH"
+            fi
+
+            git pull origin "$TARGET_BRANCH"
+
+            echo "📚 Installing dependencies..."
+            if [ -f "composer.phar" ]; then
+              php composer.phar install --no-dev --optimize-autoloader --no-interaction
+            elif command -v composer &> /dev/null; then
+              composer install --no-dev --optimize-autoloader --no-interaction
+            fi
+
+            echo "🔒 Setting permissions..."
+            mkdir -p invoices/logos
+            chmod -R 775 invoices
+            find . -type d -exec chmod 755 {} \;
+            find . -type f -exec chmod 644 {} \;
+            chmod +x deploy.sh 2>/dev/null || true
+
+            echo "✅ Deployment completed successfully!"
