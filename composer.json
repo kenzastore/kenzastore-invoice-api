@@ -1,4 +1,8 @@
 {
+    "name": "kenzastore/invoice-management",
+    "description": "Kenzastore PHP Invoice Management System and RESTful API",
+    "type": "project",
+    "license": "proprietary",
     "require": {
         "dompdf/dompdf": "^3.1"
     }
